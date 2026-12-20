@@ -23,11 +23,20 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        return ios;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for ios - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.macOS:
-        return macos;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for macos - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.windows:
-        return windows;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -54,33 +63,6 @@ class DefaultFirebaseOptions {
     appId: '1:298410384465:android:1a8b89469ca3852a222c70',
     messagingSenderId: '298410384465',
     projectId: 'notes-cloud-3e411',
-    storageBucket: 'notes-cloud-3e411.firebasestorage.app',
-  );
-
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDbq6Es49D91oRV0IMF_kCgEtl0QHdC5J4',
-    appId: '1:298410384465:ios:7de55ff9d7ebb870222c70',
-    messagingSenderId: '298410384465',
-    projectId: 'notes-cloud-3e411',
-    storageBucket: 'notes-cloud-3e411.firebasestorage.app',
-    iosBundleId: 'com.example.bizcardCloud',
-  );
-
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDbq6Es49D91oRV0IMF_kCgEtl0QHdC5J4',
-    appId: '1:298410384465:ios:7de55ff9d7ebb870222c70',
-    messagingSenderId: '298410384465',
-    projectId: 'notes-cloud-3e411',
-    storageBucket: 'notes-cloud-3e411.firebasestorage.app',
-    iosBundleId: 'com.example.bizcardCloud',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCBTVUgCmNxwkH9TlmG5SSwRBhY4vltaR8',
-    appId: '1:298410384465:web:e59681866d698e08222c70',
-    messagingSenderId: '298410384465',
-    projectId: 'notes-cloud-3e411',
-    authDomain: 'notes-cloud-3e411.firebaseapp.com',
     storageBucket: 'notes-cloud-3e411.firebasestorage.app',
   );
 }
