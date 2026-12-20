@@ -30,7 +30,12 @@ class _FormScreenState extends State<FormScreen> {
   void initState() {
     super.initState();
     if (_isEdit) {
-      // TODO 9: fill the 4 controllers with the fields of widget.editing!
+      final card = widget.editing!;
+
+      _name.text = card.name;
+      _job.text = card.job;
+      _phone.text = card.phone;
+      _site.text = card.site;
     }
   }
 
@@ -59,13 +64,16 @@ class _FormScreenState extends State<FormScreen> {
 
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) => CardScreen(card: saved),
-          ),
+          MaterialPageRoute(builder: (context) => CardScreen(card: saved)),
         );
       } else {
         // ===== Update =====
-        // TODO 10: سننفذه في Step 5.
+        await CardsDb.cards.doc(widget.editing!.id).update(card.toMap());
+
+        if (!mounted) return;
+
+        _showMessage('הכרטיס עודכן');
+        Navigator.pop(context);
       }
     } on FirebaseException catch (e) {
       // The security rules said no (or something else went wrong).
